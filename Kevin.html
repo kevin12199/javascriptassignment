@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Form</title>
+</head>
+<body>
+
+    <form id="userForm">
+        <input type="text" id="userName" placeholder="Name">
+        <input type="number" id="userAge" placeholder="Age">
+        
+        <input type="checkbox" class="skill" value="Python"> Python
+        <input type="checkbox" class="skill" value="JavaScript"> JavaScript
+        
+        <button type="button" id="submitBtn">Submit</button>
+    </form>
+
+    <p id="resultText"></p>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const name = document.getElementById('userName').value;
+            const age = document.getElementById('userAge').value;
+            
+            const checked = document.querySelectorAll('.skill:checked');
+            let skills = Array.from(checked).map(s => s.value).join(" and ");
+            
+            document.getElementById('resultText').innerText = 
+                `My name is ${name}, I am ${age} years old and can code in ${skills || 'neither'}.`;
+        });
+    </script>
+
+</body>
+</html>
